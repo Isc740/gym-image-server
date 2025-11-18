@@ -17,6 +17,15 @@ import (
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
+type ImageHandlerInterface interface {
+	Upload(c *gin.Context)
+	GetMetadata(c *gin.Context)
+	Download(c *gin.Context)
+	Delete(c *gin.Context)
+}
+
+var _ ImageHandlerInterface = (*ImageHandler)(nil)
+
 type ImageHandler struct {
 	repo repository.ImageRepository
 	log  *zap.SugaredLogger
@@ -77,6 +86,7 @@ func (h *ImageHandler) Upload(c *gin.Context) {
 	resp := models.ImageResponse{
 		ID:        saved.ID.Hex(),
 		Filename:  saved.Filename,
+		ImageType: saved.ImageType,
 		URL:       fmt.Sprintf("%s/api/%s/%s/download", h.cfg.ServerURL, category, saved.ID.Hex()),
 		Size:      saved.Size,
 		CreatedAt: saved.CreatedAt,
@@ -108,6 +118,7 @@ func (h *ImageHandler) GetMetadata(c *gin.Context) {
 	resp := models.ImageResponse{
 		ID:        meta.ID.Hex(),
 		Filename:  meta.Filename,
+		ImageType: meta.ImageType,
 		URL:       fmt.Sprintf("%s/api/%s/%s/download", h.cfg.ServerURL, meta.ImageType, meta.ID.Hex()),
 		Size:      meta.Size,
 		CreatedAt: meta.CreatedAt,

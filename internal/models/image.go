@@ -22,6 +22,7 @@ type ImageMetadata struct {
 type ImageResponse struct {
 	ID        string    `json:"id"`
 	Filename  string    `json:"filename"`
+	ImageType string    `json:"image_type"`
 	URL       string    `json:"url"`
 	Size      int64     `json:"size"`
 	CreatedAt time.Time `json:"created_at"`

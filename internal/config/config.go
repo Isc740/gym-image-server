@@ -27,7 +27,7 @@ func New() *Config {
 	}
 	serverUrl := os.Getenv("SERVER_URL")
 	if serverUrl == "" {
-		serverUrl = fmt.Sprintf("http://localhost:%s", addr)
+		serverUrl = fmt.Sprintf("http://localhost%s", addr)
 	}
 	return &Config{
 		MongoURI:   uri,

@@ -5,7 +5,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func RegisterImageRoutes(rg *gin.RouterGroup, h *handlers.ImageHandler) {
+func RegisterImageRoutes(rg *gin.RouterGroup, h handlers.ImageHandlerInterface) {
 	rg.POST("/:category", h.Upload)
 	rg.GET("/:category/:id", h.GetMetadata)
 	rg.GET("/:category/:id/download", h.Download)
