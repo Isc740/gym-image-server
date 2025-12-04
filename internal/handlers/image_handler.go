@@ -58,6 +58,17 @@ func (h *ImageHandler) Upload(c *gin.Context) {
 	}
 	defer file.Close()
 
+	if header.Size == 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "file cannot be empty"})
+		return
+	}
+
+	// Validar que el nombre del archivo no esté vacío
+	if header.Filename == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "filename cannot be empty"})
+		return
+	}
+
 	contentType := header.Header.Get("Content-Type")
 	if contentType == "" {
 		contentType = "application/octet-stream"
@@ -76,6 +87,7 @@ func (h *ImageHandler) Upload(c *gin.Context) {
 
 	ctx, cancel := context.WithTimeout(c.Request.Context(), 60*time.Second)
 	defer cancel()
+
 	saved, err := h.repo.Save(ctx, meta, file)
 	if err != nil {
 		h.log.Errorf("save error: %v", err)
@@ -92,6 +104,7 @@ func (h *ImageHandler) Upload(c *gin.Context) {
 		CreatedAt: saved.CreatedAt,
 		UpdatedAt: saved.UpdatedAt,
 	}
+
 	c.JSON(http.StatusCreated, resp)
 }
 
